@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Engineering Roadmap</title>
+    <style>
+        :root {
+            --bg-base: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --accent-green: #10b981;
+            --accent-green-dim: rgba(16, 185, 129, 0.2);
+            --accent-cyan: #06b6d4;
+            --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            line-height: 1.5;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        .header {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, var(--accent-green), var(--accent-cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+
+        /* Overall Progress Card */
+        .overall-progress {
+            background-color: rgba(30, 41, 59, 0.8);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .progress-percentage {
+            color: var(--accent-green);
+        }
+
+        .progress-track {
+            background-color: #0f172a;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--accent-green), var(--accent-cyan));
+            width: 0%;
+            transition: width 0.5s ease-out;
+        }
+
+        .progress-text {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-align: right;
+            margin-top: 0.5rem;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+            .grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        /* Cards */
+        .card {
+            display: flex;
+            flex-direction: column;
+            background-color: rgba(30, 41, 59, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            background-color: rgba(30, 41, 59, 0.6);
+            border-color: #475569;
+        }
+
+        .card.completed {
+            background-color: rgba(30, 41, 59, 0.8);
+            border-color: rgba(16, 185, 129, 0.3);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.05);
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-subtitle {
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+
+        /* Topics */
+        .topic-list {
+            list-style: none;
+        }
+
+        .topic-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+        }
+
+        .topic-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .topic-icon {
+            margin-top: 0.1rem;
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .topic-text {
+            color: var(--text-main);
+            transition: color 0.2s;
+        }
+
+        .topic-item:hover .topic-text {
+            color: #fff;
+        }
+
+        .topic-item.checked .topic-text {
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        /* Card Footer */
+        .card-footer {
+            padding: 1rem 1.5rem;
+            background-color: rgba(15, 23, 42, 0.5);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card.completed .card-footer {
+            background-color: var(--accent-green-dim);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .project-badge {
+            background-color: var(--accent-green);
+            color: #0f172a;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .card.completed .project-badge {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: var(--accent-green);
+        }
+
+        .project-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .card.completed .project-title {
+            color: #6ee7b7;
+        }
+
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        svg {
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>AI Engineering <span class="gradient-text">Roadmap</span></h1>
+                <p>Your step-by-step guide from zero to building production-ready generative AI systems. Click the circles to track your progress!</p>
+            </div>
+            
+            <!-- Overall Progress -->
+            <div class="overall-progress">
+                <div class="progress-header">
+                    <span>Overall Progress</span>
+                    <span class="progress-percentage" id="global-percentage">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="global-progress-bar"></div>
+                </div>
+                <div class="progress-text" id="global-text">0 of 0 topics completed</div>
+            </div>
+        </div>
+
+        <!-- Grid -->
+        <div class="grid" id="roadmap-grid">
+            <!-- Cards injected by JavaScript -->
+        </div>
+
+        <footer>
+            <p>Progress is saved automatically to your browser's local storage.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Inline SVGs
+        const icons = {
+            check: '<svg class="topic-icon" style="color: #10b981;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>',
+            circle: '<svg class="topic-icon" style="color: #64748b;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path></svg>',
+            trophy: '<svg style="width: 20px; height: 20px; color: #10b981;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>',
+            month1: '<svg style="width: 20px; height: 20px; color: #60a5fa;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>',
+            month2: '<svg style="width: 20px; height: 20px; color: #c084fc;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>',
+            month3: '<svg style="width: 20px; height: 20px; color: #f87171;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>',
+            month4: '<svg style="width: 20px; height: 20px; color: #facc15;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>',
+            month5: '<svg style="width: 20px; height: 20px; color: #34d399;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>',
+            month6: '<svg style="width: 20px; height: 20px; color: #22d3ee;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>'
+        };
+
+        const roadmapData = [
+            { id: 1, title: "Month 1", subtitle: "Core Programming & Data", icon: icons.month1, topics: ["Python (OOP, functions)", "SQL & Relational Databases", "NumPy & Pandas", "Data Preprocessing", "Basic EDA", "Git & Version Control"], project: "End-to-End Data Analysis" },
+            { id: 2, title: "Month 2", subtitle: "Machine Learning", icon: icons.month2, topics: ["Supervised Learning (Regression, Classification)", "Unsupervised Learning (Clustering, PCA)", "Model Evaluation Metrics", "Scikit-learn"], project: "Predictive ML Model" },
+            { id: 3, title: "Month 3", subtitle: "Deep Learning", icon: icons.month3, topics: ["Neural Networks Basics", "PyTorch / TensorFlow", "NLP Tokenization & Embeddings", "Transformer Architecture & Attention"], project: "Custom Deep Learning Model" },
+            { id: 4, title: "Month 4", subtitle: "LLMs & Fine-Tuning", icon: icons.month4, topics: ["LLM Architecture Basics", "Prompt Engineering", "OpenAI / Gemini APIs", "Token & Cost Optimization", "Model Fine-Tuning (LoRA/QLoRA)"], project: "Fine-tuned Custom AI Chatbot" },
+            { id: 5, title: "Month 5", subtitle: "RAG & Vector DBs", icon: icons.month5, topics: ["Naive RAG Pipelines", "Chunking & Batching Strategies", "Embeddings", "Vector Databases (FAISS/Milvus)", "Advanced RAG & Evaluation (RAGAS)"], project: "Enterprise Document Q&A System" },
+            { id: 6, title: "Month 6", subtitle: "Agents & MLOps", icon: icons.month6, topics: ["LangChain & LangGraph", "Multi-Agent Systems", "REST APIs with FastAPI", "Containerization (Docker)", "Basic MLOps & Deployment"], project: "Production-Ready AI Agent System", isFinal: true }
+        ];
+
+        let progressData = JSON.parse(localStorage.getItem('aiRoadmapVanilla')) || {};
+
+        function toggleTopic(monthId, topicIndex) {
+            const key = `${monthId}-${topicIndex}`;
+            progressData[key] = !progressData[key];
+            localStorage.setItem('aiRoadmapVanilla', JSON.stringify(progressData));
+            render();
+        }
+
+        function calculateProgress() {
+            let totalTopics = 0;
+            let completedTopics = 0;
+            const monthProgress = {};
+
+            roadmapData.forEach(month => {
+                let monthTotal = month.topics.length;
+                let monthCompleted = 0;
+                
+                month.topics.forEach((_, idx) => {
+                    totalTopics++;
+                    if (progressData[`${month.id}-${idx}`]) {
+                        completedTopics++;
+                        monthCompleted++;
+                    }
+                });
+
+                monthProgress[month.id] = {
+                    percentage: Math.round((monthCompleted / monthTotal) * 100),
+                    isCompleted: monthCompleted === monthTotal
+                };
+            });
+
+            return {
+                globalPercentage: totalTopics === 0 ? 0 : Math.round((completedTopics / totalTopics) * 100),
+                totalTopics,
+                completedTopics,
+                monthProgress
+            };
+        }
+
+        function render() {
+            const stats = calculateProgress();
+            
+            // Global Updates
+            document.getElementById('global-percentage').innerText = `${stats.globalPercentage}%`;
+            document.getElementById('global-progress-bar').style.width = `${stats.globalPercentage}%`;
+            document.getElementById('global-text').innerText = `${stats.completedTopics} of ${stats.totalTopics} topics completed`;
+
+            const grid = document.getElementById('roadmap-grid');
+            grid.innerHTML = '';
+
+            // Card Rendering
+            roadmapData.forEach(month => {
+                const monthStats = stats.monthProgress[month.id];
+                const isCompleted = monthStats.isCompleted;
+
+                let topicsHtml = '';
+                month.topics.forEach((topic, idx) => {
+                    const isChecked = progressData[`${month.id}-${idx}`];
+                    const icon = isChecked ? icons.check : icons.circle;
+                    const checkedClass = isChecked ? 'checked' : '';
+
+                    topicsHtml += `
+                        <li class="topic-item ${checkedClass}" onclick="toggleTopic(${month.id}, ${idx})">
+                            ${icon}
+                            <span class="topic-text">${topic}</span>
+                        </li>
+                    `;
+                });
+
+                const cardHtml = `
+                    <div class="card ${isCompleted ? 'completed' : ''}">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                ${month.title} ${isCompleted ? icons.trophy : ''}
+                            </h2>
+                            <div class="card-subtitle">
+                                ${month.icon} ${month.subtitle}
+                            </div>
+                            <div class="progress-track" style="height: 6px; background: #0f172a;">
+                                <div class="progress-fill" style="width: ${monthStats.percentage}%; background: ${isCompleted ? '#10b981' : '#64748b'}"></div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <ul class="topic-list">${topicsHtml}</ul>
+                        </div>
+                        <div class="card-footer">
+                            <span class="project-badge">${month.isFinal ? 'Final Project' : 'Project'}</span>
+                            <span class="project-title">${month.project}</span>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += cardHtml;
+            });
+        }
+
+        render();
+    </script>
+</body>
+</html>
